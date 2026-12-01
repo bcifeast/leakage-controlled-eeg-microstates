@@ -16,7 +16,7 @@ The EEG data are not included in this repository. Obtain the dataset and its req
 
 The figure below summarizes the participant-level split, nested cross-validation, and held-out evaluation used in this project.
 
-![Overview of the EEG classification workflow, including the participant-level split, nested cross-validation, feature sets, and held-out evaluation.](assets/analysis_workflow.webp)
+![Overview of the EEG classification workflow, including the participant-level split, nested cross-validation, feature sets, and held-out evaluation.](analysis_workflow.webp)
 
 For a step-by-step explanation of the inner and outer folds, template estimation, source-fold transfer, and held-out evaluation, see the [Analysis Overview](ANALYSIS_OVERVIEW.md).
 
