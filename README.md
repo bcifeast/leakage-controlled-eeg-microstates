@@ -8,8 +8,17 @@ The analysis evaluates three pairwise tasks: AD vs HC, AD vs FTD, and HC vs FTD.
 
 - `revizyon.py` — analysis, validation, and report-generation script.
 - This README — installation, input data layout, commands, and output descriptions.
+- [`ANALYSIS_OVERVIEW.md`](ANALYSIS_OVERVIEW.md) — a concise explanation of the analysis stages and how the nested CV, fold-transfer, and held-out evaluation fit together.
 
 The EEG data are not included in this repository. Obtain the dataset and its required preprocessed EEGLAB derivatives from OpenNeuro and follow the dataset’s access and citation requirements.
+
+## Analysis workflow
+
+The figure below summarizes the participant-level split, nested cross-validation, and held-out evaluation used in this project.
+
+![Overview of the EEG classification workflow, including the participant-level split, nested cross-validation, feature sets, and held-out evaluation.](assets/analysis_workflow.webp)
+
+For a step-by-step explanation of the inner and outer folds, template estimation, source-fold transfer, and held-out evaluation, see the [Analysis Overview](ANALYSIS_OVERVIEW.md).
 
 ## Requirements
 
