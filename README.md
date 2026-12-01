@@ -166,7 +166,7 @@ Do not interpret a selected outer-fold score as an unbiased outer-CV estimate wh
 
 ## Citation
 
-Please cite the OpenNeuro `ds004504` dataset and the associated manuscript when using this code or its results. This work is under review, and the paper link will be added after the submission.
+Please cite the OpenNeuro `ds004504` dataset and the associated manuscript when using this code or its results. This work is under review, and the paper link will be added after all the required processes have been done.
 
 ## License
 
