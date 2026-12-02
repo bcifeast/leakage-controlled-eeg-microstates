@@ -6,7 +6,7 @@ The analysis evaluates three pairwise tasks: AD vs HC, AD vs FTD, and HC vs FTD.
 
 ## Contents
 
-- `revizyon.py` — analysis, validation, and report-generation script.
+- `leakfree_eeg.py` — analysis, validation, and report-generation script.
 - This README — installation, input data layout, commands, and output descriptions.
 - [`ANALYSIS_OVERVIEW.md`](ANALYSIS_OVERVIEW.md) — a concise explanation of the analysis stages and how the nested CV, fold-transfer, and held-out evaluation fit together.
 
@@ -37,7 +37,7 @@ From the repository root, create a virtual environment and install the exact pac
 ```bash
 python3.14 -m venv .venv
 .venv/bin/python -m pip install --upgrade pip
-.venv/bin/python revizyon.py --requirements | .venv/bin/python -m pip install -r /dev/stdin
+.venv/bin/python leakfree_eeg.py --requirements | .venv/bin/python -m pip install -r /dev/stdin
 ```
 
 If your system uses a different Python executable name, substitute it consistently in these commands. The source currently targets Python 3.14.
@@ -71,7 +71,7 @@ Set `DATA_DIR` to the dataset directory described above.
 
 ```bash
 DATA_DIR=/path/to/ds004504
-.venv/bin/python revizyon.py plan --data "$DATA_DIR"
+.venv/bin/python leakfree_eeg.py plan --data "$DATA_DIR"
 ```
 
 The split plan and run metadata are written under `revision_runs_tek_dosya/` next to the script. Review the generated `splits.json` before launching the full run.
@@ -79,7 +79,7 @@ The split plan and run metadata are written under `revision_runs_tek_dosya/` nex
 ### 2. Run the small check profile
 
 ```bash
-.venv/bin/python revizyon.py run --profile check --data "$DATA_DIR"
+.venv/bin/python leakfree_eeg.py run --profile check --data "$DATA_DIR"
 ```
 
 The `check` profile uses a reduced participant sample, fewer folds, fewer clustering restarts, and smaller parameter searches. It checks that the pipeline can execute and produce outputs. **It is not a scientific analysis and its metrics must not be reported as study results.**
@@ -87,7 +87,7 @@ The `check` profile uses a reduced participant sample, fewer folds, fewer cluste
 ### 3. Run the full analysis
 
 ```bash
-.venv/bin/python revizyon.py run --profile full --data "$DATA_DIR"
+.venv/bin/python leakfree_eeg.py run --profile full --data "$DATA_DIR"
 ```
 
 The full profile evaluates all three diagnostic pairs, all three holdout seeds (`42`, `123`, and `7`), three EEG representations, and four classifiers. For each pair and seed, it runs 10-fold outer CV and the held-out analyses. The outer training set contains participant-disjoint 5-fold inner CV. The held-out set contains six participants per task. For AD vs FTD, the held-out composition is four AD and two FTD participants; for AD vs HC and HC vs FTD it is three participants per group.
@@ -104,7 +104,7 @@ For the three fold-transfer strategies, the selected fold supplies the templates
 ### Optional GPU backend
 
 ```bash
-.venv/bin/python revizyon.py run --profile full --backend gpu --data "$DATA_DIR"
+.venv/bin/python leakfree_eeg.py run --profile full --backend gpu --data "$DATA_DIR"
 ```
 
 Use this option only when the environment has a compatible NVIDIA GPU, driver, and CUDA 13 runtime. Otherwise, omit `--backend gpu` and use the CPU backend.
@@ -112,7 +112,7 @@ Use this option only when the environment has a compatible NVIDIA GPU, driver, a
 ### Monitor a run
 
 ```bash
-.venv/bin/python revizyon.py status --profile full --data "$DATA_DIR"
+.venv/bin/python leakfree_eeg.py status --profile full --data "$DATA_DIR"
 ```
 
 The analysis is checkpointed. If a run is interrupted, rerun the same `run` command with the same script, profile, backend, and input data. Completed verified units are reused and unfinished work resumes. Do not run two processes against the same run directory at once.
@@ -120,7 +120,7 @@ The analysis is checkpointed. If a run is interrupted, rerun the same `run` comm
 An individual outer evaluation can be run with `--unit`, for example:
 
 ```bash
-.venv/bin/python revizyon.py run --profile full --data "$DATA_DIR" \
+.venv/bin/python leakfree_eeg.py run --profile full --data "$DATA_DIR" \
   --unit AF-42/outer-01/broad
 ```
 
