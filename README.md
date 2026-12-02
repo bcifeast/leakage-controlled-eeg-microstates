@@ -22,7 +22,6 @@ For a step-by-step explanation of the inner and outer folds, template estimation
 
 ## Requirements
 
-- Linux
 - Python 3.14
 - The pinned Python packages printed by the script
 - Sufficient memory and disk space for EEG intermediates and analysis outputs
